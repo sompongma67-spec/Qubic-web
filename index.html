@@ -225,14 +225,14 @@ tr.own td{background:color-mix(in srgb,var(--ac1) 10%,transparent)}
 @media(max-width:560px){html{scroll-padding-top:175px}}
 .gpick{position:fixed;inset:0;z-index:66;display:grid;place-items:center;padding:18px;background:rgba(4,1,8,.72);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
 .gpick.open{opacity:1;visibility:visible;transition-delay:0s}
-.gpbox{width:min(640px,100%);padding:22px;border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.015)),var(--card-solid,var(--card));border:1px solid color-mix(in srgb,var(--ac1) 40%,var(--bd));box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 60px color-mix(in srgb,var(--ac1) 18%,transparent);transform:translateY(14px) scale(.96);transition:transform .3s cubic-bezier(.2,.8,.2,1);display:grid;gap:16px;text-align:center}
+.gpbox{width:min(900px,100%);padding:22px;border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.015)),var(--card-solid,var(--card));border:1px solid color-mix(in srgb,var(--ac1) 40%,var(--bd));box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 60px color-mix(in srgb,var(--ac1) 18%,transparent);transform:translateY(14px) scale(.96);transition:transform .3s cubic-bezier(.2,.8,.2,1);display:grid;gap:16px;text-align:center}
 .gpick.open .gpbox{transform:none}.gpbox h2{margin:0}
-.gpgrid{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:row;gap:12px 14px}.gpgrid .gphelp{padding:7px 12px;font-size:.8rem}
+.gpgrid{display:grid;grid-template-columns:1fr 1fr 1fr;grid-auto-flow:row;gap:12px 14px}.gpgrid .gphelp{padding:7px 12px;font-size:.8rem}
 .gpcard{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 12px;border-radius:18px;border:1px solid var(--bd);background:rgba(255,255,255,.04);color:var(--tx);cursor:pointer;font:inherit;transition:transform .18s,border-color .18s,box-shadow .18s}
 .gpcard:hover,.gpcard:focus-visible{transform:translateY(-4px);border-color:var(--ac1);box-shadow:0 16px 40px rgba(0,0,0,.45),0 0 30px color-mix(in srgb,var(--ac1) 25%,transparent);outline:none}
 .gpcard svg{width:100%;max-width:160px;height:auto;filter:drop-shadow(0 8px 14px rgba(0,0,0,.5))}.gpcard b{font-size:1.1rem}.gpcard span{color:var(--tx2);font-size:.86rem;line-height:1.4}
-#pickBlaster{order:1}#pickSnooker{order:2}.gphelp[data-help=blaster]{order:3}.gphelp[data-help=snooker]{order:4}
-@media(max-width:520px){.gpgrid{grid-template-columns:1fr}#pickBlaster{order:1}.gphelp[data-help=blaster]{order:2}#pickSnooker{order:3}.gphelp[data-help=snooker]{order:4}}
+#pickBlaster{order:1}#pickSnooker{order:2}#pickPoker{order:3}.gphelp[data-help=blaster]{order:4}.gphelp[data-help=snooker]{order:5}.gphelp[data-help=poker]{order:6}
+@media(max-width:700px){.gpgrid{grid-template-columns:1fr}#pickBlaster{order:1}.gphelp[data-help=blaster]{order:2}#pickSnooker{order:3}.gphelp[data-help=snooker]{order:4}#pickPoker{order:5}.gphelp[data-help=poker]{order:6}}
 @media(prefers-reduced-motion:reduce){.gpick,.gpbox{transition:none}}
 @media(max-width:899px){#sn .gmbar{top:auto;bottom:calc(10px + env(safe-area-inset-bottom));left:8px;right:8px;justify-content:center}#sn .gmbar .btn{padding:8px 12px;font-size:.78rem}}
 .eco .tag{display:inline-block;margin-left:4px;padding:1px 8px;border-radius:999px;font:700 .68rem 'Manrope','Noto Sans Thai',sans-serif;color:var(--ink);background:linear-gradient(135deg,var(--ac1),var(--ac2));vertical-align:middle}
@@ -295,6 +295,31 @@ footer{padding-right:96px}
 .inst{display:inline-flex;align-items:center;gap:6px}.inst[hidden]{display:none}.inst svg{flex:none}
 @media(max-width:1340px){html.can-install .header{flex-wrap:wrap}html.can-install .nav{order:5;flex:1 1 100%}html.can-install{scroll-padding-top:140px}}
 @media(max-width:560px){html.can-install{scroll-padding-top:175px}}
+.pk{background:radial-gradient(900px 520px at 50% 28%,#116b3e,#07301f 68%,#03140d)}
+.pk [hidden]{display:none!important}
+.pkwrap{height:100%;max-width:980px;margin:0 auto;display:flex;flex-direction:column;justify-content:space-between;gap:8px;padding:calc(58px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));color:#fff0f7;overflow-y:auto}
+.pkcpu{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pks{display:grid;justify-items:center;align-content:start;gap:3px;padding:8px 6px;border-radius:14px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.14);min-width:0;transition:opacity .2s,box-shadow .2s}
+#pkMe .pks{max-width:340px;margin:0 auto}
+.pks.turn{border-color:#ffd34d;box-shadow:0 0 20px rgba(255,211,77,.5)}.pks.fold{opacity:.45}.pks.out{opacity:.22}.pks.win{border-color:#ffd34d;box-shadow:0 0 26px rgba(255,211,77,.7)}
+.pkn{font-weight:800;font-size:.92rem}.pkch{font:700 .88rem var(--mono);color:#ffd34d}.pkbet{min-height:1.15em;font:600 .76rem var(--mono);color:#cfe9d8}.pkst{min-height:1.2em;font-size:.76rem;color:#ffe9a3;font-weight:700;text-align:center}
+.pkbadge{display:inline-block;margin-left:4px;padding:1px 6px;border-radius:99px;background:#fff;color:#111;font-size:.64rem;font-weight:800;vertical-align:middle}
+.pkcards{display:flex;gap:4px;min-height:62px;justify-content:center}
+.pkc{width:44px;height:62px;border-radius:7px;background:#fff;color:#14141a;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 1.05rem/1 var(--mono);box-shadow:0 3px 8px rgba(0,0,0,.45);animation:pkin .3s ease-out}
+.pkc i{font-style:normal;font-size:1.3rem;line-height:1.1}.pkc.red{color:#d4202a}
+.pkc.back{background:repeating-linear-gradient(45deg,var(--ac1),var(--ac1) 4px,var(--ac2) 4px,var(--ac2) 8px);border:2px solid #fff}
+.pkc.ghost{background:rgba(255,255,255,.07);border:1px dashed rgba(255,255,255,.25);box-shadow:none;animation:none}
+.pkc.me{width:58px;height:82px;font-size:1.3rem}.pkc.me i{font-size:1.6rem}
+@keyframes pkin{from{opacity:0;transform:translateY(-10px) scale(.9)}to{opacity:1;transform:none}}
+.pkboard{display:grid;justify-items:center;gap:8px;padding:12px 10px;border-radius:26px;background:rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.12)}
+.pkcom{display:flex;gap:6px;min-height:62px}.pkpot{font:700 1rem var(--mono);color:#ffd34d}.pkmsg{min-height:1.4em;text-align:center;font-size:.92rem;font-weight:600}
+.pkctl{display:grid;gap:8px}.pkrow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
+.pkctl .btn{min-width:84px}.pkctl .btn:disabled{opacity:.4;cursor:default}.pkctl input[type=range]{flex:1;min-width:130px;max-width:380px;accent-color:var(--ac1)}
+.pkover{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:18px;background:rgba(4,1,8,.74);backdrop-filter:blur(6px)}
+.pkbox{width:min(420px,100%);padding:26px 22px;border-radius:22px;text-align:center;display:grid;gap:14px;background:var(--card-solid,var(--card));border:1px solid color-mix(in srgb,var(--ac1) 40%,var(--bd));box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.pkbox h2{margin:0;font-size:1.7rem}.pkbox p{margin:0;color:var(--tx2)}
+@media(max-width:560px){.pkc{width:36px;height:52px;font-size:.9rem}.pkc i{font-size:1.05rem}.pkc.me{width:50px;height:72px}.pkcards{min-height:52px}.pkcom{min-height:52px;gap:4px}.pks{padding:6px 3px}.pkctl .btn{min-width:0;padding:9px 12px}.pkcpu{gap:5px}}
+@media(prefers-reduced-motion:reduce){.pkc{animation:none}}
 </style>
 </head>
 <body>
@@ -404,6 +429,10 @@ footer{padding-right:96px}
         <svg viewBox="0 0 120 90" aria-hidden="true"><rect x="4" y="12" width="112" height="66" rx="10" fill="#0f7a42" stroke="#6b3a1e" stroke-width="6"/><circle cx="30" cy="45" r="8" fill="#f6f3e8"/><circle cx="70" cy="45" r="7" fill="#d4202a"/><circle cx="84" cy="38" r="7" fill="#d4202a"/><circle cx="84" cy="52" r="7" fill="#d4202a"/><circle cx="98" cy="45" r="7" fill="#1a1a1f"/><circle cx="14" cy="20" r="6" fill="#000"/></svg>
         <b>Snooker</b><span>Play snooker against the computer or a friend.</span></button>
       <button class="btn gphelp" data-help="snooker" type="button">How to play</button>
+      <button class="gpcard" id="pickPoker" type="button">
+        <svg viewBox="0 0 120 90" aria-hidden="true"><rect x="8" y="14" width="46" height="66" rx="7" fill="#fff" transform="rotate(-14 31 47)"/><text x="16" y="38" font-size="20" font-weight="800" fill="#14141a" transform="rotate(-14 31 47)" font-family="sans-serif">A</text><text x="24" y="68" font-size="26" fill="#14141a" transform="rotate(-14 31 47)">&#9824;</text><rect x="52" y="12" width="46" height="66" rx="7" fill="#fff" transform="rotate(10 75 45)"/><text x="60" y="36" font-size="20" font-weight="800" fill="#d4202a" transform="rotate(10 75 45)" font-family="sans-serif">A</text><text x="68" y="66" font-size="26" fill="#d4202a" transform="rotate(10 75 45)">&#9829;</text><circle cx="100" cy="74" r="10" fill="var(--ac1)" stroke="#fff" stroke-width="2" stroke-dasharray="4 3"/></svg>
+        <b>Poker</b><span>Texas Hold'em poker against 3 strong computer players.</span></button>
+      <button class="btn gphelp" data-help="poker" type="button">How to play</button>
     </div>
     <button class="btn" id="gpClose" type="button">Close</button>
   </div>
@@ -411,6 +440,20 @@ footer{padding-right:96px}
 <div id="sn" class="gm" role="dialog" aria-modal="true" aria-label="Snooker game" aria-hidden="true" inert>
   <canvas id="scv" tabindex="0" aria-label="Snooker game"></canvas>
   <div class="gmbar"><button class="btn" id="snMenu" type="button">Menu</button><button class="btn" id="snMute" aria-pressed="true" type="button">Sound on</button><button class="btn" id="snHelp" type="button">How to play</button><button class="btn" id="snClose" type="button">Close snooker</button></div>
+</div>
+<div id="pk" class="gm pk" role="dialog" aria-modal="true" aria-label="Poker game" aria-hidden="true" inert>
+  <div class="pkwrap">
+    <div class="pkcpu" id="pkCpu"></div>
+    <div class="pkboard"><div class="pkpot" id="pkPot"></div><div class="pkcom" id="pkCom"></div><div class="pkmsg" id="pkMsg" aria-live="polite"></div></div>
+    <div id="pkMe"></div>
+    <div class="pkctl" id="pkCtl">
+      <div class="pkrow" id="pkAct"><button class="btn" id="pkFold" type="button">Fold</button><button class="btn pri" id="pkCall" type="button">Check</button><button class="btn pri" id="pkRaise" type="button">Raise</button></div>
+      <div class="pkrow" id="pkSz"><button class="btn" id="pkHalf" type="button">&#189; Pot</button><input id="pkSl" type="range" min="0" max="100" value="0" aria-label="Raise amount"><button class="btn" id="pkPotB" type="button">Pot</button><button class="btn" id="pkAll" type="button">All-in</button></div>
+      <div class="pkrow" id="pkNextRow" hidden><button class="btn pri" id="pkNext" type="button">Next hand</button></div>
+    </div>
+  </div>
+  <div class="pkover" id="pkOver"><div class="pkbox"><h2 id="pkOvT">Texas Hold'em</h2><p id="pkOvS"></p><button class="btn pri" id="pkStart" type="button">Start game</button></div></div>
+  <div class="gmbar"><button class="btn" id="pkMenu" type="button">Menu</button><button class="btn" id="pkHelp" type="button">How to play</button><button class="btn" id="pkClose" type="button">Close poker</button></div>
 </div>
 <div id="gm" class="gm" role="dialog" aria-modal="true" aria-label="Cube Blaster game" aria-hidden="true" inert>
   <canvas id="gcv" tabindex="0" aria-label="Cube Blaster game"></canvas>
@@ -1097,18 +1140,189 @@ $('snClose').onclick=closeS;$('snMenu').onclick=()=>{if(open){st='menu';rack()}}
 Object.assign(D,{"Snooker":"สนุกเกอร์","Close snooker":"ปิดเกม","Menu":"เมนู","1 Player vs Computer":"1 ผู้เล่น สู้กับคอมพิวเตอร์","2 Players":"2 ผู้เล่น","Pot the reds, then a color. Highest score wins the frame.":"ลงลูกแดงแล้วตามด้วยลูกสี คะแนนสูงสุดชนะเฟรม","Best vs Computer":"สถิติสูงสุดเมื่อเจอคอมพิวเตอร์","You":"คุณ","Computer":"คอมพิวเตอร์","Player":"ผู้เล่น","Break":"เบรก","Reds":"ลูกแดงเหลือ","Next":"ต่อไป","Next: Red":"ต่อไป: ลูกแดง","Next: any color":"ต่อไป: ลูกสีใดก็ได้","Red":"แดง","Yellow":"เหลือง","Green":"เขียว","Brown":"น้ำตาล","Blue":"น้ำเงิน","Pink":"ชมพู","Black":"ดำ","Foul!":"ฟาวล์!","points to":"คะแนนให้","Cue ball potted":"ลงลูกขาว","No ball hit":"ไม่โดนลูกใดเลย","Wrong ball hit first":"โดนลูกผิดก่อน","Wrong ball potted":"ลงลูกผิด","Computer is thinking...":"คอมพิวเตอร์กำลังคิด...","Draw":"เสมอ","wins!":"ชนะ!","Play again":"เล่นอีกครั้ง","Drag the cue ball inside the D, then aim and shoot":"ลากลูกขาวในครึ่งวงกลม D แล้วเล็งและยิง","Aim with the mouse or finger. Drag the bar to set power, release to shoot.":"เล็งด้วยเมาส์หรือนิ้ว ลากแถบเพื่อกำหนดแรง ปล่อยเพื่อยิง"});
 return{open:openS,close:closeS,get st(){return st},get balls(){return balls},get score(){return score},get cur(){return cur},get phase(){return phase},get mode(){return mode},get open_(){return open},newGame,fire:(a,p)=>{aim=a;fire(a,p)},resolve,set cur(v){cur=v},set phase(v){phase=v},aimSet:a=>{aim=a}}})();
 
+/* ===== Poker: Texas Hold'em vs 3 computer players (Monte Carlo odds, pot odds, bluffs) ===== */
+const PK=(()=>{
+const el=$('pk'),cpuEl=$('pkCpu'),meEl=$('pkMe'),potEl=$('pkPot'),comEl=$('pkCom'),msgEl=$('pkMsg'),ovl=$('pkOver'),ovT=$('pkOvT'),ovS=$('pkOvS'),ovB=$('pkStart'),
+ bFold=$('pkFold'),bCall=$('pkCall'),bRaise=$('pkRaise'),bHalf=$('pkHalf'),bPotB=$('pkPotB'),bAll=$('pkAll'),sl=$('pkSl'),bNext=$('pkNext'),actRow=$('pkAct'),szRow=$('pkSz'),nextRow=$('pkNextRow');
+const SB=10,BB=20,START=1000,SUITS=['\u2660','\u2665','\u2666','\u2663'],RK=['2','3','4','5','6','7','8','9','10','J','Q','K','A'];
+const HN=['High card','Pair','Two pair','Three of a kind','Straight','Flush','Full house','Four of a kind','Straight flush','Royal flush'];
+let open=false,players=[],deck=[],board=[],dealer=0,sbI=-1,bbI=-1,stage=0,curBet=0,minRaise=BB,turn=-1,phase='menu',hand=0,won=0,msg='',revealed=false,best=0,token=0,rc=0;
+try{best=+localStorage.getItem('suomsiang_pk_best')||0}catch(e){}
+/* ---- hand evaluation: card = 0..51, rank = c%13 (0=2 ... 12=A), suit = c/13|0 ---- */
+function eval5(a,b,c,d,e){
+ const r=[a%13,b%13,c%13,d%13,e%13].sort((x,y)=>y-x),s0=a/13|0;
+ const fl=s0===(b/13|0)&&s0===(c/13|0)&&s0===(d/13|0)&&s0===(e/13|0);
+ let st=false,hi=r[0];
+ if(r[0]-r[4]===4&&new Set(r).size===5)st=true;
+ else if(r[0]===12&&r[1]===3&&r[2]===2&&r[3]===1&&r[4]===0){st=true;hi=3}
+ const cnt={};r.forEach(x=>cnt[x]=(cnt[x]||0)+1);
+ const g=Object.keys(cnt).map(Number).sort((x,y)=>cnt[y]-cnt[x]||y-x),c0=cnt[g[0]],c1=cnt[g[1]]||0;
+ let cat,tb;
+ if(st&&fl){cat=8;tb=[hi]}else if(c0===4){cat=7;tb=g}else if(c0===3&&c1===2){cat=6;tb=g}else if(fl){cat=5;tb=r}else if(st){cat=4;tb=[hi]}
+ else if(c0===3){cat=3;tb=g}else if(c0===2&&c1===2){cat=2;tb=g}else if(c0===2){cat=1;tb=g}else{cat=0;tb=r}
+ let s=cat;for(let i=0;i<5;i++)s=s*13+(tb[i]||0);return s}
+function ev(cs){const n=cs.length;if(n===5)return eval5(cs[0],cs[1],cs[2],cs[3],cs[4]);let m=0;
+ if(n===6){for(let x=0;x<6;x++){const a=cs.filter((_,i)=>i!==x);const v=eval5(a[0],a[1],a[2],a[3],a[4]);if(v>m)m=v}return m}
+ for(let x=0;x<7;x++)for(let y=x+1;y<7;y++){const a=cs.filter((_,i)=>i!==x&&i!==y);const v=eval5(a[0],a[1],a[2],a[3],a[4]);if(v>m)m=v}return m}
+const P5=13**5,P4=13**4;
+function handName(s){const c=Math.floor(s/P5);if(c===8&&Math.floor((s-8*P5)/P4)===12)return HN[9];return HN[c]}
+function equity(hole,bd,nOpp,it){
+ const used=new Set(hole.concat(bd)),rest=[];for(let c=0;c<52;c++)if(!used.has(c))rest.push(c);
+ const bn=5-bd.length,need=bn+2*nOpp;let w=0;
+ for(let k=0;k<it;k++){
+  for(let i=0;i<need;i++){const j=i+Math.floor(Math.random()*(rest.length-i)),t=rest[i];rest[i]=rest[j];rest[j]=t}
+  const bb=bd.concat(rest.slice(0,bn)),mine=ev(hole.concat(bb));let lose=false,ties=0;
+  for(let o=0;o<nOpp;o++){const v=ev([rest[bn+2*o],rest[bn+2*o+1]].concat(bb));if(v>mine){lose=true;break}if(v===mine)ties++}
+  if(!lose)w+=1/(ties+1)}
+ return w/it}
+/* ---- helpers ---- */
+const pot=()=>players.reduce((s,p)=>s+p.total,0);
+const draw=()=>deck.pop();
+function shuffle(){deck=[];for(let i=0;i<52;i++)deck.push(i);for(let i=51;i>0;i--){const j=Math.floor(Math.random()*(i+1)),t=deck[i];deck[i]=deck[j];deck[j]=t}}
+function payIn(p,a){a=Math.max(0,Math.min(a,p.chips));p.chips-=a;p.bet+=a;p.total+=a;if(p.chips===0)p.allIn=true;return a}
+const needs=p=>!p.folded&&!p.allIn&&(!p.acted||p.bet<curBet);
+const able=()=>players.filter(p=>!p.folded&&!p.allIn).length;
+const humanTurn=()=>open&&phase==='bet'&&turn===0&&!players[0].folded&&!players[0].allIn;
+function say(s){msg=s;msgEl.textContent=s}
+function cardHTML(c,back,big){if(back)return'<div class="pkc back'+(big?' me':'')+'"></div>';const r=c%13,s=c/13|0;return'<div class="pkc'+(s===1||s===2?' red':'')+(big?' me':'')+'"><b>'+RK[r]+'</b><i>'+SUITS[s]+'</i></div>'}
+function seat(p,i){
+ const show=p.human||(revealed&&!p.folded&&!p.out),cs=p.out||!p.cards.length?'':p.cards.map(c=>cardHTML(c,!show,p.human)).join('');
+ const bd=[];if(i===dealer&&!p.out)bd.push('D');if(i===sbI)bd.push('SB');if(i===bbI)bd.push('BB');
+ const st=p.out?T('Out'):(revealed&&!p.folded&&p.hn)?p.hn:p.folded?T('Fold'):p.allIn?T('All-in'):(p.last||'');
+ return'<div class="pks'+(turn===i&&phase==='bet'?' turn':'')+(p.folded&&!p.out?' fold':'')+(p.out?' out':'')+(p.win?' win':'')+'"><div class="pkn">'+esc(T(p.name))+bd.map(x=>'<span class="pkbadge">'+x+'</span>').join('')+'</div><div class="pkch">'+p.chips+'</div><div class="pkcards">'+cs+'</div><div class="pkbet">'+(p.bet?T('Bet')+' '+p.bet:'')+'</div><div class="pkst">'+esc(st)+'</div></div>'}
+function render(){
+ if(!players.length)return;
+ cpuEl.innerHTML=[1,2,3].map(i=>seat(players[i],i)).join('');meEl.innerHTML=seat(players[0],0);
+ comEl.innerHTML=board.map(c=>cardHTML(c,false,false)).join('')+Array(Math.max(0,5-board.length)).fill('<div class="pkc ghost"></div>').join('');
+ potEl.textContent=T('Pot: {n}',{n:pot()})+'  \u00b7  '+T('Hand {n}',{n:hand});
+ const my=humanTurn();[bFold,bCall,bRaise,bHalf,bPotB,bAll,sl].forEach(b=>b.disabled=!my);
+ actRow.hidden=szRow.hidden=phase==='end';nextRow.hidden=phase!=='end';
+ if(my)ctlFill()}
+function ctlFill(){
+ const p=players[0],toCall=Math.min(curBet-p.bet,p.chips),maxTo=p.bet+p.chips,minTo=Math.min(curBet+minRaise,maxTo),can=p.chips>toCall;
+ bCall.textContent=toCall>0?T('Call {n}',{n:toCall}):T('Check');
+ bFold.textContent=T('Fold');
+ [bRaise,bHalf,bPotB,sl].forEach(b=>b.style.visibility=can?'visible':'hidden');
+ bAll.textContent=T('All-in');bHalf.textContent=T('\u00bd Pot');bPotB.textContent=T('Pot');
+ if(sl.dataset.k!==hand+':'+stage+':'+curBet){sl.min=minTo;sl.max=maxTo;sl.value=minTo;sl.dataset.k=hand+':'+stage+':'+curBet}
+ raiseLabel()}
+function raiseLabel(){const p=players[0],to=+sl.value,maxTo=p.bet+p.chips;bRaise.textContent=to>=maxTo?T('All-in {n}',{n:maxTo}):curBet===0?T('Bet {n}',{n:to}):T('Raise to {n}',{n:to})}
+/* ---- game flow ---- */
+function newGame(){
+ players=[{name:'You',human:1},{name:'Ace',agg:1.05},{name:'King',agg:.9},{name:'Queen',agg:1.15}];
+ players.forEach(p=>{p.chips=START;p.cards=[];p.bet=p.total=0;p.out=p.folded=p.allIn=false});
+ dealer=Math.floor(Math.random()*4);hand=0;won=0;board=[];sbI=bbI=-1;revealed=false;ovl.hidden=true;startHand()}
+function startHand(){
+ token++;
+ if(players[0].chips<=0){gameOver(false);return}
+ if(players.filter(p=>p.chips>0).length===1){gameOver(true);return}
+ hand++;revealed=false;board=[];stage=0;rc=0;msg='';
+ players.forEach(p=>{p.cards=[];p.out=p.chips<=0;p.folded=p.out;p.allIn=false;p.bet=0;p.total=0;p.acted=false;p.last='';p.hn='';p.win=false});
+ shuffle();
+ do{dealer=(dealer+1)%4}while(players[dealer].out);
+ const ord=[];for(let k=0;k<4;k++){const i=(dealer+k)%4;if(!players[i].out)ord.push(i)}
+ const n=ord.length;sbI=n===2?ord[0]:ord[1];bbI=n===2?ord[1]:ord[2];
+ players.forEach(p=>{if(!p.out)p.cards=[draw(),draw()]});
+ payIn(players[sbI],SB);payIn(players[bbI],BB);curBet=BB;minRaise=BB;
+ turn=n===2?ord[0]:ord[3%n];phase='bet';
+ say(T('New hand. Blinds {a}/{b}.',{a:SB,b:BB}));step()}
+function step(){
+ if(!open)return;
+ const live=players.filter(p=>!p.folded);
+ if(live.length===1){finish(true);return}
+ let f=-1;for(let k=0;k<4;k++){const i=(turn+k)%4,p=players[i];if(needs(p)&&!(able()<=1&&p.bet>=curBet)){f=i;break}}
+ if(f<0){endRound();return}
+ turn=f;render();
+ const p=players[turn];
+ if(!p.human){const tk=token;setTimeout(()=>{if(tk===token&&open&&phase==='bet'&&turn===players.indexOf(p))cpuAct(p)},700+Math.random()*600)}}
+function endRound(){
+ players.forEach(p=>{p.bet=0;p.acted=false});curBet=0;minRaise=BB;rc=0;
+ if(stage===3){showdown();return}
+ stage++;if(stage===1)board.push(draw(),draw(),draw());else board.push(draw());
+ if(able()<=1){revealed=true;turn=-1;render();const tk=token;setTimeout(()=>{if(tk===token&&open)endRound()},1100);return}
+ for(let k=1;k<=4;k++){const i=(dealer+k)%4;if(!players[i].folded&&!players[i].allIn){turn=i;break}}
+ players.forEach(p=>{if(!p.folded&&!p.allIn)p.last=''});
+ step()}
+function act(i,type,to){
+ const p=players[i];let txt;
+ if(type==='fold'){p.folded=true;txt=T('Fold')}
+ else if(type==='call'||to<=curBet){const a=payIn(p,curBet-p.bet);p.acted=true;txt=a===0?T('Check'):p.allIn?T('All-in {n}',{n:p.bet}):T('Call {n}',{n:a})}
+ else{to=Math.min(to,p.bet+p.chips);const size=to-curBet;payIn(p,to-p.bet);if(p.bet>curBet){if(size>=minRaise)minRaise=size;const was=curBet;curBet=p.bet;rc++;players.forEach(q=>{if(q!==p&&!q.folded&&!q.allIn)q.acted=false});txt=p.allIn?T('All-in {n}',{n:p.bet}):was===0?T('Bet {n}',{n:p.bet}):T('Raise to {n}',{n:p.bet})}else txt=T('Call {n}',{n:p.bet})
+  p.acted=true}
+ p.last=txt;say(T(p.name)+': '+txt);turn=(i+1)%4;step()}
+function cpuAct(p){
+ if(p.folded||!open)return;const i=players.indexOf(p);
+ const opp=players.filter(q=>q!==p&&!q.folded).length,toCall=Math.min(curBet-p.bet,p.chips),pt=pot();
+ const eq=equity(p.cards,board,opp,board.length?380:260),f=1/(opp+1),rT=.35+.6*f,bT=rT-.03,odds=toCall/((pt+toCall)||1),r=Math.random();
+ const maxTo=p.bet+p.chips,minTo=Math.min(curBet+minRaise,maxTo);
+ const sz=fr=>Math.min(maxTo,Math.max(minTo,Math.round((curBet+fr*(pt+toCall))/5)*5));
+ const canR=maxTo>curBet&&rc<4&&(p.chips>toCall);
+ let a=['call'];
+ if(toCall===0){
+  if(canR&&eq>bT)a=['raise',sz(eq>.85?.9:.5+.3*Math.random())];
+  else if(canR&&eq>f+.08&&r<.3*p.agg)a=['raise',sz(.4)];
+  else if(canR&&r<.07*p.agg&&board.length>=3&&opp<=2)a=['raise',sz(.6)];
+ }else{
+  const pr=toCall/(p.chips+p.bet+1e-6);
+  if(canR&&eq>rT+.12)a=['raise',sz(eq>.88?1:.7)];
+  else if(eq>odds+.04+(pr>.5?.08:0))a=(canR&&eq>rT&&r<.35*p.agg)?['raise',sz(.7)]:['call'];
+  else if(r<.04*p.agg&&toCall<=BB*3)a=['call'];
+  else a=['fold'];
+ }
+ act(i,a[0],a[1])}
+function humanAct(type,to){if(!humanTurn())return;act(0,type,to)}
+function showdown(){
+ revealed=true;turn=-1;
+ const live=players.filter(p=>!p.folded);live.forEach(p=>{p.sc=ev(p.cards.concat(board));p.hn=T(handName(p.sc))});
+ const totals=[...new Set(players.map(p=>p.total).filter(x=>x>0))].sort((a,b)=>a-b),gain=new Map(players.map(p=>[p,0]));
+ let prev=0,carry=0;
+ for(const lv of totals){let pt=carry;players.forEach(p=>{pt+=Math.min(p.total,lv)-Math.min(p.total,prev)});prev=lv;
+  const el2=live.filter(p=>p.total>=lv);if(!el2.length){carry=pt;continue}carry=0;
+  const top=Math.max(...el2.map(p=>p.sc)),w=el2.filter(p=>p.sc===top),share=Math.floor(pt/w.length);let rem=pt-share*w.length;
+  w.forEach(p=>{gain.set(p,gain.get(p)+share+(rem-->0?1:0))})}
+ if(carry){const mx=players.reduce((a,b)=>b.total>a.total?b:a);gain.set(mx,gain.get(mx)+carry)}
+ const out=[];players.forEach(p=>{const g=gain.get(p);p.chips+=g;if(g>0&&live.includes(p)){p.win=true;out.push(T('{n} wins {a} with {h}',{n:T(p.name),a:g,h:p.hn}))}});
+ if(players[0].win)won++;
+ end(out.join(' \u00b7 '))}
+function finish(fold){
+ const w=players.find(p=>!p.folded),g=pot();w.chips+=g;w.win=true;if(w.human)won++;
+ players.forEach(p=>{p.bet=0});turn=-1;end(T('{n} wins {a}',{n:T(w.name),a:g}))}
+function end(text){
+ phase='end';if(players[0].chips>best){best=players[0].chips;try{localStorage.setItem('suomsiang_pk_best',String(best))}catch(e){}}
+ players.forEach(p=>{p.bet=0});say(text);render();
+ bNext.textContent=players[0].chips<=0||players.filter(p=>p.chips>0).length===1?T('Continue'):T('Next hand');setTimeout(()=>{if(open&&phase==='end')bNext.focus({preventScroll:true})},50)}
+function gameOver(win){
+ phase='menu';ovT.textContent=win?T('You win the game!'):T('Game over');
+ ovS.textContent=T('Hands won: {w} of {h}. Best stack: {b}',{w:won,h:hand,b:best});ovB.textContent=T('Play again');ovl.hidden=false;ovB.focus({preventScroll:true})}
+function toMenu(){token++;phase='menu';ovT.textContent=T("Texas Hold'em");
+ ovS.textContent=T('You and three strong computer players. Everyone starts with {n} chips. Win them all!',{n:START})+(best?' '+T('Best stack: {n}',{n:best}):'');
+ ovB.textContent=T('Start game');ovl.hidden=false;players.length&&render()}
+function openP(){if(open)return;open=true;el.inert=false;el.setAttribute('aria-hidden','false');el.classList.add('open');document.body.style.overflow='hidden';players=[];cpuEl.innerHTML=meEl.innerHTML=comEl.innerHTML='';potEl.textContent='';say('');phase='menu';toMenu();actRow.hidden=szRow.hidden=false;nextRow.hidden=true;[bFold,bCall,bRaise,bHalf,bPotB,bAll,sl].forEach(b=>b.disabled=true);setTimeout(()=>ovB.focus({preventScroll:true}),80)}
+function closeP(){if(!open)return;open=false;token++;el.classList.remove('open');el.inert=true;el.setAttribute('aria-hidden','true');document.body.style.overflow='';const b=$('logoBtn');if(b)b.focus({preventScroll:true})}
+ovB.onclick=newGame;bNext.onclick=startHand;$('pkClose').onclick=closeP;$('pkMenu').onclick=()=>{if(open)toMenu()};
+bFold.onclick=()=>humanAct('fold');bCall.onclick=()=>humanAct('call');bRaise.onclick=()=>humanAct('raise',+sl.value);
+bAll.onclick=()=>{if(humanTurn()){const p=players[0];act(0,'raise',p.bet+p.chips)}};
+const setSl=fr=>{if(!humanTurn())return;const p=players[0],toCall=Math.min(curBet-p.bet,p.chips),maxTo=p.bet+p.chips,minTo=Math.min(curBet+minRaise,maxTo);sl.value=Math.min(maxTo,Math.max(minTo,Math.round(curBet+fr*(pot()+toCall))));raiseLabel()};
+bHalf.onclick=()=>setSl(.5);bPotB.onclick=()=>setSl(1);sl.oninput=raiseLabel;
+document.addEventListener('keydown',e=>{if(!open||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.length===1?e.key.toLowerCase():e.key;
+ if(k==='Escape'){closeP();return}
+ if(phase==='end'&&(k==='Enter'||k===' ')&&document.activeElement!==bNext){e.preventDefault();startHand();return}
+ if(!humanTurn())return;
+ if(k==='f')bFold.click();else if(k==='c')bCall.click();else if(k==='r'&&bRaise.style.visibility!=='hidden')bRaise.click();else if(k==='a')bAll.click()});
+return{open:openP,close:closeP,get open_(){return open},get players(){return players},get phase(){return phase},newGame,eval5,ev,equity,handName}})();
+
 /* ===== Game picker (logo button) ===== */
 (()=>{const el=$('gpick'),logo=$('logoBtn');
   const op=()=>{el.inert=false;el.setAttribute('aria-hidden','false');el.classList.add('open');document.body.style.overflow='hidden';$('pickSnooker').focus()};
   const cl=(restore=true)=>{el.classList.remove('open');el.inert=true;el.setAttribute('aria-hidden','true');if(restore){document.body.style.overflow='';logo.focus({preventScroll:true})}};
-  logo.addEventListener('click',op);$('pickBlaster').onclick=()=>{cl(false);GM.open()};$('pickSnooker').onclick=()=>{cl(false);SN.open()};$('gpClose').onclick=()=>cl();
+  logo.addEventListener('click',op);$('pickBlaster').onclick=()=>{cl(false);GM.open()};$('pickSnooker').onclick=()=>{cl(false);SN.open()};$('pickPoker').onclick=()=>{cl(false);PK.open()};$('gpClose').onclick=()=>cl();
   el.addEventListener('click',e=>{if(e.target===el)cl()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&el.classList.contains('open'))cl()});
   Object.assign(D,{"Choose a game":"เลือกเกม","3D space shooter. Blast the cubes!":"เกมยิงอวกาศสามมิติ ยิงลูกบาศก์ให้หมด!","Play snooker against the computer or a friend.":"เล่นสนุกเกอร์กับคอมพิวเตอร์หรือเพื่อน"})})();
 
 
-/* ===== How to play (both games, TH / EN) ===== */
+/* ===== How to play (all games, TH / EN) ===== */
 const HELP=(()=>{const el=$('howto'),body=$('htBody');let from=null,which='',held=false;
-  const DATA={
+  const DATA={poker:[["Goal", "Win chips from the three computer players. Make the best five-card hand or make everyone else fold. You win the game when all the chips are yours."], ["Deal", "Everyone gets 2 private cards. Five shared cards come on the table: 3 (flop), then 1 (turn), then 1 (river). Blinds are 10 and 20 and everyone starts with 1000 chips."], ["Your turn", "Fold gives up the hand. Check passes when nobody has bet. Call matches the bet. Raise sets a bigger bet with the slider, half pot, pot or all-in."], ["Hand ranking", "From best to worst: royal flush, straight flush, four of a kind, full house, flush, straight, three of a kind, two pair, pair, high card."], ["Opponents", "Ace, King and Queen are strong players. They calculate their winning odds, bet for value, bluff sometimes and fold when the odds are bad."], ["Keys", "F is fold, C is check or call, R is raise, A is all-in, Space or Enter is the next hand. H shows this help and Esc closes the game."]],
    blaster:[['Goal','Shoot the cubes flying at you and survive as long as you can. Every 18 cubes you clear starts a new, faster wave.'],
     ['Move','Move the mouse or drag your finger to steer your ship. Arrow keys or WASD work too.'],
     ['Fire','Your ship fires by itself. Just line it up with the cubes.'],
@@ -1124,15 +1338,16 @@ const HELP=(()=>{const el=$('howto'),body=$('htBody');let from=null,which='',hel
     ['White ball','Before the first shot, and after you pot the white, drag the white ball anywhere inside the D.'],
     ['Fouls','Potting the white, hitting nothing, hitting the wrong ball first or potting the wrong ball is a foul. Your opponent gets 4 to 7 points and your turn ends.'],
     ['Modes','Play against the computer or take turns with a friend on the same device. Use the Menu button to switch.']]};
-  const TITLE={blaster:'Cube Blaster',snooker:'Snooker'};
+  const TITLE={blaster:'Cube Blaster',snooker:'Snooker',poker:'Poker'};
   function render(){body.innerHTML=`<p class="sub" style="margin:0 0 4px"><b>${esc(T(TITLE[which]))}</b></p>`+DATA[which].map(([h,x])=>`<h3>${esc(T(h))}</h3><ul><li>${esc(T(x))}</li></ul>`).join('')}
   function open(g){which=g;from=document.activeElement;render();held=g==='blaster'&&GM.mode==='play'&&!GM.paused;if(held)GM.pause(true);el.inert=false;el.setAttribute('aria-hidden','false');el.classList.add('open');$('htClose').focus()}
   function close(){el.classList.remove('open');el.inert=true;el.setAttribute('aria-hidden','true');if(held){GM.pause(false);held=false}if(from&&from.focus)from.focus({preventScroll:true})}
   const isOpen=()=>el.classList.contains('open');
   ['keydown','keyup'].forEach(ev=>document.addEventListener(ev,e=>{if(!isOpen())return;if(ev==='keydown'&&e.key==='Escape'){close()}e.stopImmediatePropagation()},true));
-  document.addEventListener('keydown',e=>{if(isOpen())return;if(e.key==='h'||e.key==='H'||e.key==='?'){if(GM.isOpen)open('blaster');else if(SN.open_)open('snooker')}});
+  document.addEventListener('keydown',e=>{if(isOpen())return;if(e.key==='h'||e.key==='H'||e.key==='?'){if(GM.isOpen)open('blaster');else if(SN.open_)open('snooker');else if(PK.open_)open('poker')}});
   $('htClose').onclick=close;el.addEventListener('click',e=>{if(e.target===el)close()});
-  $('gmHelp').onclick=()=>open('blaster');$('snHelp').onclick=()=>open('snooker');document.querySelectorAll('[data-help]').forEach(b=>b.onclick=()=>open(b.dataset.help));
+  $('gmHelp').onclick=()=>open('blaster');$('snHelp').onclick=()=>open('snooker');$('pkHelp').onclick=()=>open('poker');document.querySelectorAll('[data-help]').forEach(b=>b.onclick=()=>open(b.dataset.help));
+  Object.assign(D,{"Poker": "โป๊กเกอร์", "Texas Hold'em poker against 3 strong computer players.": "เท็กซัสโฮลเดมโป๊กเกอร์ สู้กับคอมพิวเตอร์ฝีมือดี 3 คน", "Close poker": "ปิดเกม", "Poker game": "เกมโป๊กเกอร์", "Texas Hold'em": "เท็กซัสโฮลเดม", "Start game": "เริ่มเกม", "Continue": "ไปต่อ", "Fold": "หมอบ", "Check": "ผ่าน", "Call {n}": "ตาม {n}", "Raise to {n}": "เพิ่มเป็น {n}", "Bet {n}": "เดิมพัน {n}", "Raise": "เพิ่ม", "All-in": "ออลอิน", "All-in {n}": "ออลอิน {n}", "½ Pot": "½ พอต", "Pot": "พอต", "Pot: {n}": "พอต: {n}", "Hand {n}": "ไม้ที่ {n}", "Next hand": "ไม้ต่อไป", "Bet": "เดิมพัน", "Out": "ตกรอบ", "Raise amount": "จำนวนที่เพิ่ม", "New hand. Blinds {a}/{b}.": "ไม้ใหม่ บลายด์ {a}/{b}", "{n} wins {a} with {h}": "{n} ชนะ {a} ด้วย {h}", "{n} wins {a}": "{n} ชนะ {a}", "You win the game!": "คุณชนะเกม!", "Game over": "จบเกม", "Hands won: {w} of {h}. Best stack: {b}": "ชนะ {w} จาก {h} ไม้ ชิปสูงสุด: {b}", "You and three strong computer players. Everyone starts with {n} chips. Win them all!": "คุณสู้กับคอมพิวเตอร์ฝีมือดี 3 คน ทุกคนเริ่มด้วยชิป {n} เก็บให้หมดโต๊ะ!", "Best stack: {n}": "ชิปสูงสุด: {n}", "High card": "ไพ่สูง", "Pair": "หนึ่งคู่", "Two pair": "สองคู่", "Three of a kind": "สามใบเหมือน", "Straight": "สเตรท", "Flush": "ฟลัช", "Full house": "ฟูลเฮาส์", "Four of a kind": "โฟร์การ์ด", "Straight flush": "สเตรทฟลัช", "Royal flush": "รอยัลฟลัช", "Deal": "การแจกไพ่", "Your turn": "ตาของคุณ", "Hand ranking": "ลำดับไพ่", "Opponents": "คู่ต่อสู้", "Win chips from the three computer players. Make the best five-card hand or make everyone else fold. You win the game when all the chips are yours.": "ชนะชิปจากคอมพิวเตอร์ทั้งสามคน ทำไพ่ห้าใบที่ดีที่สุดหรือทำให้ทุกคนหมอบ คุณชนะเกมเมื่อชิปทั้งหมดเป็นของคุณ", "Everyone gets 2 private cards. Five shared cards come on the table: 3 (flop), then 1 (turn), then 1 (river). Blinds are 10 and 20 and everyone starts with 1000 chips.": "ทุกคนได้ไพ่ลับ 2 ใบ ไพ่กลางโต๊ะมี 5 ใบ: 3 ใบ (ฟล็อป) แล้ว 1 ใบ (เทิร์น) แล้วอีก 1 ใบ (ริเวอร์) บลายด์คือ 10 และ 20 ทุกคนเริ่มด้วยชิป 1000", "Fold gives up the hand. Check passes when nobody has bet. Call matches the bet. Raise sets a bigger bet with the slider, half pot, pot or all-in.": "หมอบคือยอมแพ้ไม้นี้ ผ่านคือข้ามเมื่อยังไม่มีใครเดิมพัน ตามคือเท่ากับเดิมพัน เพิ่มคือเดิมพันมากขึ้นด้วยแถบเลื่อน ครึ่งพอต พอต หรือออลอิน", "From best to worst: royal flush, straight flush, four of a kind, full house, flush, straight, three of a kind, two pair, pair, high card.": "จากดีที่สุดไปน้อยสุด: รอยัลฟลัช สเตรทฟลัช โฟร์การ์ด ฟูลเฮาส์ ฟลัช สเตรท สามใบเหมือน สองคู่ หนึ่งคู่ ไพ่สูง", "Ace, King and Queen are strong players. They calculate their winning odds, bet for value, bluff sometimes and fold when the odds are bad.": "Ace, King และ Queen เป็นผู้เล่นฝีมือดี พวกเขาคำนวณโอกาสชนะ เดิมพันเมื่อไพ่ดี บลัฟบ้างบางครั้ง และหมอบเมื่อโอกาสไม่คุ้ม", "F is fold, C is check or call, R is raise, A is all-in, Space or Enter is the next hand. H shows this help and Esc closes the game.": "F คือหมอบ C คือผ่านหรือตาม R คือเพิ่ม A คือออลอิน Space หรือ Enter คือไม้ต่อไป H เปิดวิธีเล่น Esc ปิดเกม"});
   Object.assign(D,{"How to play":"วิธีเล่น","Got it":"เข้าใจแล้ว","Goal":"เป้าหมาย","Move":"การเคลื่อนที่","Fire":"การยิง","Cubes and lives":"ลูกบาศก์และชีวิต","Combo":"คอมโบ","Power-ups":"ไอเทมพลัง","Keys":"ปุ่มลัด","Ball colors":"ลูกสี","Endgame":"ช่วงท้ายเฟรม","Aim":"การเล็ง","Shoot":"การยิง","White ball":"ลูกขาว","Fouls":"ฟาวล์","Modes":"โหมดการเล่น",
    "Shoot the cubes flying at you and survive as long as you can. Every 18 cubes you clear starts a new, faster wave.":"ยิงลูกบาศก์ที่พุ่งเข้าหาคุณและเอาตัวรอดให้นานที่สุด ทุกครั้งที่ยิงครบ 18 ลูก จะขึ้นรอบใหม่ที่เร็วขึ้น",
    "Move the mouse or drag your finger to steer your ship. Arrow keys or WASD work too.":"ขยับเมาส์หรือลากนิ้วเพื่อบังคับยาน ใช้ปุ่มลูกศรหรือ WASD ได้เช่นกัน",
@@ -1193,7 +1408,8 @@ const I=[
  {id:'partners',w:3,p:[/partner|ecosystem|\blinks?\b|docs|github/,/พันธมิตร|ลิงก์|ระบบนิเวศ|เอกสาร|กิตฮับ/],a:L=>({t:q('The Partners tab lists the official Qubic channels (qubic.org, explorer, wallet, docs, GitHub), QubicSwap, QX, two mining sites, The Yard, Qubic Church and our trading dashboard.','แท็บพันธมิตรรวมช่องทางทางการของ Qubic (qubic.org, explorer, wallet, docs, GitHub) QubicSwap QX เว็บขุดสองเว็บ The Yard Qubic Church และแดชบอร์ดการเทรดของเรา',L),b:[G('Partners','พันธมิตร','partners')]})},
  {id:'blaster',w:3,p:[/blaster|cube|space ?ship|shooter|shoot(ing)? game/,/ยิง|ยานอวกาศ|ลูกบาศก์|เคิบ/],a:L=>({t:q('Cube Blaster: click the Qubic logo on the left and choose Cube Blaster. Move the mouse or your finger. The ship fires by itself. Shoot the cubes and grab the power-ups (R rapid fire, 3 triple shot, + extra life). Press H in the game for full instructions.','Cube Blaster: คลิกโลโก้ Qubic ด้านซ้ายแล้วเลือก Cube Blaster ขยับเมาส์หรือนิ้วบังคับยาน ยานยิงเองอัตโนมัติ ยิงลูกบาศก์และเก็บไอเทมพลัง (R ยิงเร็ว 3 ยิง 3 ทาง + เพิ่มชีวิต) กด H ในเกมเพื่อดูวิธีเล่นเต็ม ๆ',L),b:[F('Play Cube Blaster','เล่น Cube Blaster','blaster'),F('How to play','วิธีเล่น','helpB')]})},
  {id:'snooker',w:4,p:[/snooker|billiard|cue ball|pool table|potting/,/สนุกเกอร์|บิลเลียด|ลูกขาว|ไม้คิว|ลงหลุม/],a:L=>({t:q('Snooker: click the Qubic logo and choose Snooker. Pot a red then a color, and repeat. Move the mouse or finger to aim, drag the power bar and release to shoot. Play the computer or a friend. Press H for the full rules.','สนุกเกอร์: คลิกโลโก้ Qubic แล้วเลือก Snooker ลงลูกแดงแล้วตามด้วยลูกสี ทำซ้ำไปเรื่อย ๆ ขยับเมาส์หรือนิ้วเพื่อเล็ง ลากแถบแรงแล้วปล่อยเพื่อยิง เล่นกับคอมพิวเตอร์หรือเพื่อนได้ กด H เพื่อดูกติกาเต็ม',L),b:[F('Play Snooker','เล่นสนุกเกอร์','snooker'),F('How to play','วิธีเล่น','helpS')]})},
- {id:'games',w:2,p:[/game|\bplay\b|arcade|fun/,/เกม|เล่น|สนุก/],a:L=>({t:q('There are two games. Click the Qubic logo on the left and pick Cube Blaster (3D space shooter) or Snooker. Each has a How to play button.','มีเกมสองเกม คลิกโลโก้ Qubic ด้านซ้ายแล้วเลือก Cube Blaster (ยิงอวกาศ 3 มิติ) หรือ Snooker ทั้งสองเกมมีปุ่มวิธีเล่น',L),b:[F('Cube Blaster','Cube Blaster','blaster'),F('Snooker','สนุกเกอร์','snooker')]})},
+ {id:'poker',w:4,p:[/poker|hold.?em|texas|playing cards?/,/โป๊กเกอร์|โป๊กเก้อ|ไพ่|เท็กซัส/],a:L=>({t:q('Poker: click the Qubic logo and choose Poker (Texas Hold\'em). You play three strong computer players: Ace, King and Queen. Fold, check, call or raise and win all the chips. Press H in the game for the full rules.','โป๊กเกอร์: คลิกโลโก้ Qubic แล้วเลือก Poker (เท็กซัสโฮลเดม) เล่นกับคอมพิวเตอร์ฝีมือดีสามคน คือ Ace, King และ Queen หมอบ ผ่าน ตาม หรือเพิ่ม แล้วเก็บชิปให้หมดโต๊ะ กด H ในเกมเพื่อดูกติกาเต็ม',L),b:[F('Play Poker','เล่นโป๊กเกอร์','poker'),F('How to play','วิธีเล่น','helpP')]})},
+ {id:'games',w:2,p:[/game|\bplay\b|arcade|fun/,/เกม|เล่น|สนุก/],a:L=>({t:q('There are three games. Click the Qubic logo on the left and pick Cube Blaster (3D space shooter), Snooker or Poker (Texas Hold\'em). Each has a How to play button.','มีเกมสามเกม คลิกโลโก้ Qubic ด้านซ้ายแล้วเลือก Cube Blaster (ยิงอวกาศ 3 มิติ) สนุกเกอร์ หรือโป๊กเกอร์ (เท็กซัสโฮลเดม) ทุกเกมมีปุ่มวิธีเล่น',L),b:[F('Cube Blaster','Cube Blaster','blaster'),F('Snooker','สนุกเกอร์','snooker'),F('Poker','โป๊กเกอร์','poker')]})},
  {id:'music',w:3,p:[/music|mp3|mp4|song|video|player|playlist|audio/,/เพลง|เครื่องเล่น|วิดีโอ|เสียง|คลื่นเสียง/],a:L=>({t:q('Open the Player tab on the right edge. Add MP3 or MP4 files, and the waves dance to the beat. You can change the wave style and colors. Your songs stay in your browser.','เปิดแท็บเครื่องเล่นที่ขอบขวา เพิ่มไฟล์ MP3 หรือ MP4 แล้วคลื่นเสียงจะเต้นตามจังหวะ เปลี่ยนรูปแบบและสีของคลื่นได้ เพลงจะเก็บไว้ในเบราว์เซอร์ของคุณ',L)})},
  {id:'theme',w:3,p:[/colou?r|theme|dark|light mode|accent|pink/,/สีธีม|ธีม|โหมดมืด|โหมดสว่าง|เปลี่ยนสี|สีหลัก|ชมพู/],a:L=>({t:q('Press the Colors button in the header: pick a preset, or choose your own accent, background and card colors. The Light/Dark button switches modes.','กดปุ่มสีที่หัวเว็บ เลือกชุดสีสำเร็จรูปหรือเลือกสีหลัก สีพื้นหลัง สีการ์ดเอง ปุ่มสว่าง/มืดใช้สลับโหมด',L),b:[F('Open Colors','เปิดแผงสี','colors')]})},
  {id:'bg',w:3,p:[/background|wallpaper|picture|image|photo|transparen|opacity/,/background.*video|video.*background|live wallpaper|วิดีโอพื้นหลัง|พื้นหลัง.*(วิดีโอ|วีดีโอ|คลิป)|(วิดีโอ|วีดีโอ|คลิป).*พื้นหลัง/,/พื้นหลัง|วอลเปเปอร์|รูปภาพ|ภาพ|โปร่งแสง|ความชัด/],a:L=>({t:q('In the Colors panel use Background image: pick one of the examples or upload your own picture or a short video, then set the background opacity and the card transparency. Your picture stays in your browser.','ในแผงสี ส่วนภาพพื้นหลัง เลือกภาพตัวอย่างหรืออัปโหลดรูปหรือวิดีโอสั้นของคุณเอง แล้วปรับความชัดของพื้นหลังและความโปร่งแสงของการ์ด รูปจะเก็บไว้ในเบราว์เซอร์ของคุณ',L),b:[F('Open Colors','เปิดแผงสี','colors')]})},
@@ -1291,7 +1507,7 @@ social:"Suivez-nous sur X : @suomsiangcrypto et @s_o_m_s_i_a_n_g.",
 partners:"L'onglet Partenaires liste les canaux officiels de Qubic (qubic.org, explorer, wallet, docs, GitHub), QubicSwap, QX, deux sites de minage, The Yard, Qubic Church et notre tableau de bord de trading.",
 blaster:"Cube Blaster : cliquez sur le logo Qubic à gauche et choisissez Cube Blaster. Bougez la souris ou le doigt. Le vaisseau tire tout seul. Détruisez les cubes et prenez les bonus (R tir rapide, 3 triple tir, + vie en plus). Appuyez sur H dans le jeu pour les instructions complètes.",
 snooker:"Snooker : cliquez sur le logo Qubic et choisissez Snooker. Empochez une rouge puis une couleur, et recommencez. Bougez la souris ou le doigt pour viser, glissez la barre de puissance et relâchez pour tirer. Jouez contre l'ordinateur ou un ami. Appuyez sur H pour les règles complètes.",
-games:"Il y a deux jeux. Cliquez sur le logo Qubic à gauche et choisissez Cube Blaster (tir spatial 3D) ou Snooker. Chacun a un bouton Comment jouer.",
+games:"Il y a trois jeux. Cliquez sur le logo Qubic à gauche et choisissez Cube Blaster (tir spatial 3D), Snooker ou Poker (Texas Hold\'em). Chacun a un bouton Comment jouer.",
 music:"Ouvrez l'onglet Lecteur sur le bord droit. Ajoutez des fichiers MP3 ou MP4 et les ondes dansent au rythme. Vous pouvez changer le style et les couleurs des ondes. Vos morceaux restent dans votre navigateur.",
 theme:"Appuyez sur le bouton Couleurs dans l'en-tête : choisissez un préréglage ou vos propres couleurs d'accent, de fond et de cartes. Le bouton Clair/Sombre change de mode.",
 bg:"Dans le panneau Couleurs, utilisez Image d'arrière-plan : choisissez un exemple ou importez votre image ou une courte vidéo, puis réglez l'opacité de l'image et la transparence des cartes. Votre image reste dans votre navigateur.",
@@ -1336,7 +1552,7 @@ social:"Síguenos en X: @suomsiangcrypto y @s_o_m_s_i_a_n_g.",
 partners:"La pestaña Socios lista los canales oficiales de Qubic (qubic.org, explorer, wallet, docs, GitHub), QubicSwap, QX, dos sitios de minería, The Yard, Qubic Church y nuestro panel de trading.",
 blaster:"Cube Blaster: haz clic en el logo de Qubic a la izquierda y elige Cube Blaster. Mueve el ratón o el dedo. La nave dispara sola. Destruye los cubos y recoge los potenciadores (R disparo rápido, 3 triple disparo, + vida extra). Pulsa H en el juego para ver las instrucciones completas.",
 snooker:"Snooker: haz clic en el logo de Qubic y elige Snooker. Embolsa una roja y luego un color, y repite. Mueve el ratón o el dedo para apuntar, arrastra la barra de potencia y suelta para disparar. Juega contra el ordenador o un amigo. Pulsa H para las reglas completas.",
-games:"Hay dos juegos. Haz clic en el logo de Qubic a la izquierda y elige Cube Blaster (disparos espaciales 3D) o Snooker. Cada uno tiene un botón Cómo jugar.",
+games:"Hay tres juegos. Haz clic en el logo de Qubic a la izquierda y elige Cube Blaster (disparos espaciales 3D), Snooker o Póker (Texas Hold\'em). Cada uno tiene un botón Cómo jugar.",
 music:"Abre la pestaña Reproductor en el borde derecho. Añade archivos MP3 o MP4 y las ondas bailan al ritmo. Puedes cambiar el estilo y los colores de las ondas. Tus canciones se quedan en tu navegador.",
 theme:"Pulsa el botón Colores en la cabecera: elige un preajuste o tus propios colores de acento, fondo y tarjetas. El botón Claro/Oscuro cambia el modo.",
 bg:"En el panel Colores usa Imagen de fondo: elige un ejemplo o sube tu imagen o un vídeo corto y ajusta la opacidad de la imagen y la transparencia de las tarjetas. Tu imagen se queda en tu navegador.",
@@ -1381,7 +1597,7 @@ social:"欢迎在 X 上关注我们：@suomsiangcrypto 和 @s_o_m_s_i_a_n_g。",
 partners:"合作伙伴页列出 Qubic 官方渠道（qubic.org、浏览器、钱包、文档、GitHub）、QubicSwap、QX、两个挖矿网站、The Yard、Qubic Church 以及我们的交易仪表盘。",
 blaster:"Cube Blaster：点击左侧的 Qubic 标志，选择 Cube Blaster。移动鼠标或手指，飞船会自动开火。击落立方体并拾取道具（R 快速射击，3 三连发，+ 额外生命）。在游戏中按 H 查看完整说明。",
 snooker:"斯诺克：点击 Qubic 标志并选择 Snooker。先打进一颗红球，再打进一颗彩球，如此循环。移动鼠标或手指瞄准，拖动力度条后松开即可击球。可与电脑或朋友对战。按 H 查看完整规则。",
-games:"共有两个游戏。点击左侧的 Qubic 标志，选择 Cube Blaster（3D 太空射击）或斯诺克。每个游戏都有“玩法”按钮。",
+games:"共有三个游戏。点击左侧的 Qubic 标志，选择 Cube Blaster（3D 太空射击）、斯诺克或扑克（德州扑克）。每个游戏都有“玩法”按钮。",
 music:"打开右侧边缘的播放器页。添加 MP3 或 MP4 文件，声波会随节奏跳动。可以更改声波样式和颜色。歌曲保存在你的浏览器中。",
 theme:"点击页眉的“颜色”按钮：选择预设，或自定义强调色、背景色和卡片颜色。“亮/暗”按钮用于切换模式。",
 bg:"在“颜色”面板的“背景图片”中：选择示例或上传你自己的图片或短视频，然后调整图片不透明度和卡片透明度。图片只保存在你的浏览器中。",
@@ -1426,7 +1642,7 @@ social:"Xでフォローしてください：@suomsiangcrypto と @s_o_m_s_i_a_n
 partners:"パートナータブには、Qubic公式チャンネル（qubic.org、エクスプローラ、ウォレット、ドキュメント、GitHub）、QubicSwap、QX、マイニングサイト2つ、The Yard、Qubic Church、当サイトのトレード用ダッシュボードが並びます。",
 blaster:"Cube Blaster：左のQubicロゴをクリックしてCube Blasterを選びます。マウスか指で動かすと、機体は自動で撃ちます。キューブを撃ち、パワーアップ（R連射、3は3方向、+は残機）を取りましょう。ゲーム中にHキーで詳しい説明が出ます。",
 snooker:"スヌーカー：Qubicロゴをクリックし、Snookerを選びます。赤玉を落としてからカラー玉を落とす、を繰り返します。マウスか指で狙いを定め、パワーバーをドラッグして離すと打てます。コンピューターや友達と対戦できます。Hキーで詳しいルールが出ます。",
-games:"ゲームは2つあります。左のQubicロゴをクリックして、Cube Blaster（3D宇宙シューティング）かスヌーカーを選んでください。どちらにも「遊び方」ボタンがあります。",
+games:"ゲームは3つあります。左のQubicロゴをクリックして、Cube Blaster（3D宇宙シューティング）、スヌーカー、ポーカー（テキサスホールデム）から選んでください。どれにも「遊び方」ボタンがあります。",
 music:"右端のプレーヤータブを開き、MP3かMP4ファイルを追加すると、波形がビートに合わせて動きます。波形のスタイルと色も変えられます。曲はお使いのブラウザに保存されます。",
 theme:"ヘッダーの「色」ボタンを押し、プリセットを選ぶか、アクセント、背景、カードの色を自由に設定できます。「ライト/ダーク」ボタンでモードを切り替えます。",
 bg:"「色」パネルの「背景画像」で、サンプルを選ぶか自分の画像や短い動画をアップロードし、画像の不透明度とカードの透明度を調整します。画像はお使いのブラウザにだけ保存されます。",
@@ -1471,7 +1687,7 @@ social:"X에서 팔로우하세요: @suomsiangcrypto, @s_o_m_s_i_a_n_g.",
 partners:"파트너 탭에는 Qubic 공식 채널(qubic.org, 익스플로러, 지갑, 문서, GitHub), QubicSwap, QX, 채굴 사이트 2곳, The Yard, Qubic Church, 그리고 우리 트레이딩 대시보드가 있습니다.",
 blaster:"Cube Blaster: 왼쪽 Qubic 로고를 클릭하고 Cube Blaster를 선택하세요. 마우스나 손가락으로 움직이면 우주선이 자동으로 발사합니다. 큐브를 쏘고 파워업(R 속사, 3 삼중 발사, + 추가 생명)을 먹으세요. 게임 중 H 키로 전체 설명을 볼 수 있습니다.",
 snooker:"스누커: Qubic 로고를 클릭하고 Snooker를 선택하세요. 빨간 공을 넣은 뒤 컬러 공을 넣는 것을 반복합니다. 마우스나 손가락으로 조준하고, 파워 바를 드래그했다가 놓으면 칩니다. 컴퓨터나 친구와 겨룰 수 있습니다. H 키로 전체 규칙을 볼 수 있습니다.",
-games:"게임은 두 가지입니다. 왼쪽 Qubic 로고를 클릭해 Cube Blaster(3D 우주 슈팅) 또는 스누커를 선택하세요. 각각 '플레이 방법' 버튼이 있습니다.",
+games:"게임은 세 가지입니다. 왼쪽 Qubic 로고를 클릭해 Cube Blaster(3D 우주 슈팅), 스누커 또는 포커(텍사스 홀덤)를 선택하세요. 각각 '플레이 방법' 버튼이 있습니다.",
 music:"오른쪽 가장자리의 플레이어 탭을 여세요. MP3나 MP4 파일을 추가하면 파형이 박자에 맞춰 움직입니다. 파형 스타일과 색상도 바꿀 수 있습니다. 노래는 브라우저에 저장됩니다.",
 theme:"헤더의 '색상' 버튼을 눌러 프리셋을 고르거나 강조색, 배경, 카드 색을 직접 정하세요. '라이트/다크' 버튼으로 모드를 바꿉니다.",
 bg:"'색상' 패널의 '배경 이미지'에서 예시를 고르거나 내 이미지나 짧은 영상을 올린 다음, 이미지 불투명도와 카드 투명도를 조절하세요. 이미지는 브라우저에만 저장됩니다.",
@@ -1516,7 +1732,7 @@ social:"Theo dõi chúng tôi trên X: @suomsiangcrypto và @s_o_m_s_i_a_n_g.",
 partners:"Tab Đối tác liệt kê các kênh chính thức của Qubic (qubic.org, explorer, ví, tài liệu, GitHub), QubicSwap, QX, hai trang đào, The Yard, Qubic Church và bảng giao dịch của chúng tôi.",
 blaster:"Cube Blaster: nhấp logo Qubic bên trái rồi chọn Cube Blaster. Di chuyển chuột hoặc ngón tay, tàu tự bắn. Hãy bắn các khối và nhặt vật phẩm (R bắn nhanh, 3 bắn ba hướng, + thêm mạng). Nhấn H trong game để xem hướng dẫn đầy đủ.",
 snooker:"Snooker: nhấp logo Qubic rồi chọn Snooker. Đưa một bi đỏ vào lỗ rồi đến một bi màu, cứ thế lặp lại. Di chuyển chuột hoặc ngón tay để ngắm, kéo thanh lực rồi thả để đánh. Chơi với máy hoặc bạn bè. Nhấn H để xem luật đầy đủ.",
-games:"Có hai trò chơi. Nhấp logo Qubic bên trái và chọn Cube Blaster (bắn tàu vũ trụ 3D) hoặc Snooker. Mỗi game có nút Cách chơi.",
+games:"Có ba trò chơi. Nhấp logo Qubic bên trái và chọn Cube Blaster (bắn tàu vũ trụ 3D), Snooker hoặc Poker (Texas Hold\'em). Mỗi game có nút Cách chơi.",
 music:"Mở tab Trình phát ở mép phải. Thêm tệp MP3 hoặc MP4, sóng âm sẽ nhảy theo nhịp. Bạn có thể đổi kiểu và màu sóng. Bài hát được lưu trong trình duyệt của bạn.",
 theme:"Nhấn nút Màu sắc ở đầu trang: chọn bộ màu có sẵn hoặc tự chọn màu nhấn, màu nền và màu thẻ. Nút Sáng/Tối dùng để đổi chế độ.",
 bg:"Trong bảng Màu sắc, dùng mục Ảnh nền: chọn ảnh mẫu hoặc tải ảnh hay video ngắn của bạn, rồi chỉnh độ đậm của ảnh và độ trong suốt của thẻ. Ảnh chỉ lưu trong trình duyệt của bạn.",
@@ -1561,7 +1777,7 @@ social:"Ikuti kami di X: @suomsiangcrypto dan @s_o_m_s_i_a_n_g.",
 partners:"Tab Mitra mencantumkan kanal resmi Qubic (qubic.org, explorer, dompet, dokumen, GitHub), QubicSwap, QX, dua situs mining, The Yard, Qubic Church, dan dasbor trading kami.",
 blaster:"Cube Blaster: klik logo Qubic di kiri lalu pilih Cube Blaster. Gerakkan mouse atau jari. Pesawat menembak otomatis. Tembak kubus dan ambil power-up (R tembak cepat, 3 tembak tiga arah, + nyawa tambahan). Tekan H di dalam game untuk petunjuk lengkap.",
 snooker:"Snooker: klik logo Qubic lalu pilih Snooker. Masukkan bola merah, lalu bola warna, dan ulangi. Gerakkan mouse atau jari untuk membidik, seret bilah tenaga lalu lepas untuk menyodok. Main melawan komputer atau teman. Tekan H untuk aturan lengkap.",
-games:"Ada dua game. Klik logo Qubic di kiri lalu pilih Cube Blaster (penembak luar angkasa 3D) atau Snooker. Masing-masing punya tombol Cara bermain.",
+games:"Ada tiga game. Klik logo Qubic di kiri lalu pilih Cube Blaster (penembak luar angkasa 3D), Snooker, atau Poker (Texas Hold\'em). Masing-masing punya tombol Cara bermain.",
 music:"Buka tab Pemutar di tepi kanan. Tambahkan file MP3 atau MP4, lalu gelombang suara menari mengikuti irama. Gaya dan warna gelombang bisa diubah. Lagu Anda tersimpan di browser.",
 theme:"Tekan tombol Warna di header: pilih preset atau atur sendiri warna aksen, latar, dan kartu. Tombol Terang/Gelap mengganti mode.",
 bg:"Di panel Warna, gunakan Gambar latar: pilih contoh atau unggah gambar atau video singkat Anda, lalu atur kepekatan gambar dan transparansi kartu. Gambar hanya disimpan di browser Anda.",
@@ -1606,7 +1822,7 @@ social:"Подписывайтесь на нас в X: @suomsiangcrypto и @s_o_
 partners:"Вкладка «Партнёры» содержит официальные каналы Qubic (qubic.org, эксплорер, кошелёк, документация, GitHub), QubicSwap, QX, два сайта для майнинга, The Yard, Qubic Church и нашу торговую панель.",
 blaster:"Cube Blaster: нажмите на логотип Qubic слева и выберите Cube Blaster. Двигайте мышь или палец, корабль стреляет сам. Стреляйте по кубам и подбирайте бонусы (R — скорострельность, 3 — тройной выстрел, + — доп. жизнь). Нажмите H в игре, чтобы увидеть полные правила.",
 snooker:"Снукер: нажмите на логотип Qubic и выберите Snooker. Забейте красный шар, затем цветной, и повторяйте. Двигайте мышь или палец, чтобы прицелиться, потяните полосу силы и отпустите для удара. Играйте против компьютера или с другом. Нажмите H, чтобы увидеть полные правила.",
-games:"Игр две. Нажмите на логотип Qubic слева и выберите Cube Blaster (3D-космический шутер) или снукер. У каждой есть кнопка «Как играть».",
+games:"Игр три. Нажмите на логотип Qubic слева и выберите Cube Blaster (3D-космический шутер), снукер или покер (Техасский холдем). У каждой есть кнопка «Как играть».",
 music:"Откройте вкладку «Плеер» на правом краю. Добавьте файлы MP3 или MP4, и волны будут плясать в такт. Стиль и цвета волн можно менять. Ваши треки хранятся в вашем браузере.",
 theme:"Нажмите кнопку «Цвета» в шапке: выберите готовый набор или задайте свои цвета акцента, фона и карточек. Кнопка «Светлая/Тёмная» переключает режим.",
 bg:"В панели «Цвета» используйте «Фоновое изображение»: выберите пример или загрузите своё изображение или короткое видео, затем настройте непрозрачность изображения и прозрачность карточек. Изображение хранится только в вашем браузере.",
@@ -1696,7 +1912,7 @@ social:"تابعنا على X: \u200e@suomsiangcrypto و\u200e@s_o_m_s_i_a_n_g."
 partners:"يعرض تبويب الشركاء القنوات الرسمية لـ Qubic (qubic.org والمستكشف والمحفظة والتوثيق وGitHub) وQubicSwap وQX وموقعَي تعدين وThe Yard وQubic Church ولوحة التداول الخاصة بنا.",
 blaster:"Cube Blaster: انقر على شعار Qubic على اليسار واختر Cube Blaster. حرّك الفأرة أو إصبعك، وتطلق السفينة النار تلقائياً. أسقط المكعبات والتقط التعزيزات (R إطلاق سريع، 3 إطلاق ثلاثي، + حياة إضافية). اضغط H داخل اللعبة لرؤية التعليمات كاملة.",
 snooker:"السنوكر: انقر على شعار Qubic واختر Snooker. أدخل كرة حمراء ثم كرة ملونة وكرر ذلك. حرّك الفأرة أو إصبعك للتصويب، واسحب شريط القوة ثم اتركه للتسديد. العب ضد الكمبيوتر أو صديق. اضغط H لرؤية القواعد كاملة.",
-games:"هناك لعبتان. انقر على شعار Qubic على اليسار واختر Cube Blaster (إطلاق نار فضائي ثلاثي الأبعاد) أو السنوكر. لكل منهما زر «طريقة اللعب».",
+games:"هناك ثلاث ألعاب. انقر على شعار Qubic على اليسار واختر Cube Blaster (إطلاق نار فضائي ثلاثي الأبعاد) أو السنوكر أو البوكر (تكساس هولدم). لكل منها زر «طريقة اللعب».",
 music:"افتح تبويب المشغّل على الحافة اليمنى. أضف ملفات MP3 أو MP4 فتتراقص الموجات مع الإيقاع. يمكنك تغيير نمط الموجات وألوانها. تبقى أغانيك في متصفحك.",
 theme:"اضغط زر الألوان في الشريط العلوي: اختر نمطاً جاهزاً أو حدّد ألوان التمييز والخلفية والبطاقات بنفسك. زر فاتح/داكن يبدّل الوضع.",
 bg:"في لوحة الألوان استخدم «صورة أو فيديو الخلفية»: اختر مثالاً أو ارفع صورتك أو فيديو قصيراً، ثم اضبط شفافية الخلفية وشفافية البطاقات. تبقى الصورة في متصفحك.",
@@ -1763,7 +1979,7 @@ function build(it,L){if(L==='en'||L==='th')return it?it.a(L):FALL(L);const Tt=TX
  return{t,b}}
 
 function match(txt){const t=txt.toLowerCase(),ta=/[\u0600-\u06FF]/.test(t)?normAr(t):null;let best=null,bs=0;for(const it of I){let s=0;for(const re of it.p)if(re.test(t))s+=it.w;if(it.x&&it.x.test(t))s+=it.w;if(it.xa&&ta&&it.xa.test(ta))s+=it.w;if(s>bs){bs=s;best=it}}return best}
-const ACT={chart:()=>openFS(),colors:()=>{if($('tpanel').hidden)$('colorBtn').click()},blaster:()=>GM.open(),snooker:()=>SN.open(),helpB:()=>HELP.open('blaster'),helpS:()=>HELP.open('snooker')};
+const ACT={chart:()=>openFS(),colors:()=>{if($('tpanel').hidden)$('colorBtn').click()},blaster:()=>GM.open(),snooker:()=>SN.open(),poker:()=>PK.open(),helpP:()=>HELP.open('poker'),helpB:()=>HELP.open('blaster'),helpS:()=>HELP.open('snooker')};
 function add(who,text,btns,L){const d=document.createElement('div');d.className='asm '+who;if(who==='a'){const im=document.createElement('img');im.src=AV;im.alt='';d.appendChild(im)}
   const w=document.createElement('div');w.style.minWidth='0';const b=document.createElement('div');b.className='asb';b.dir='auto';b.textContent=text;w.appendChild(b);
   if(btns&&btns.length){const r=document.createElement('div');r.className='asbtns';if(L==='ar')r.dir='rtl';btns.forEach(x=>{const lab=L==='th'?x.l[1]:x.l[0];let e;
