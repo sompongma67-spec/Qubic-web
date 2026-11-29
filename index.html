@@ -326,6 +326,11 @@ footer{padding-right:96px}
 @media(prefers-reduced-motion:reduce){.pkc{animation:none}}
 .gpcard .gart{display:block;width:100%;height:auto;max-width:340px;aspect-ratio:1/1;object-fit:contain;border-radius:12px;box-shadow:0 8px 22px rgba(0,0,0,.5)}.gpcard .gart.contain{object-fit:contain;background:#0b0912}
 .gpbox{max-height:calc(100vh - 36px);max-height:calc(100dvh - 36px);overflow-y:auto}@media(max-width:700px){.gpcard .gart{max-width:240px}.gpcard{padding:14px 12px}}
+.sl.b{border-color:#7cc4ff;color:#021533;background:linear-gradient(135deg,#8fd0ff,#2f7bff);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 10px 26px rgba(47,123,255,.3)}
+.sl.r{border-color:#ff8d8d;color:#2a0005;background:linear-gradient(135deg,#ff9a9a,#e8283d);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 26px rgba(232,40,61,.3)}
+.sl.b i,.sl.r i{color:inherit}
+.sl.b:hover,.sl.b:focus-visible{border-color:#d3ecff;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 16px 36px rgba(47,123,255,.45),0 0 28px rgba(124,196,255,.5)}
+.sl.r:hover,.sl.r:focus-visible{border-color:#ffd0d0;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 16px 36px rgba(232,40,61,.45),0 0 28px rgba(255,141,141,.5)}
 </style>
 </head>
 <body>
@@ -345,6 +350,8 @@ footer{padding-right:96px}
   <nav class="side-links" aria-label="Quick links">
     <a class="sl y" href="https://report.qubic.tools/dashboard/btc.html" target="_blank" rel="noopener noreferrer" title="Qubic Report: Colony vs Bitcoin (BPP-9000 live)"><span>BPP9000 &amp; BTC</span><i aria-hidden="true">&#8599;</i></a>
     <a class="sl g" href="https://qubic.church/bpp9000/maria" target="_blank" rel="noopener noreferrer" title="Maria Aigarth trades BPP-9000, live (Qubic Church)"><span>Maria Aigarth &middot; Live</span><i aria-hidden="true">&#8599;</i></a>
+    <a class="sl b" href="https://qfront.org/" target="_blank" rel="noopener noreferrer" title="QFront: open qfront.org"><span>QFront</span><i aria-hidden="true">&#8599;</i></a>
+    <a class="sl r" href="https://sompongma67-spec.github.io/SUOMSIANG-CRYPTO-BOT/" target="_blank" rel="noopener noreferrer" title="SUOMSIANG CRYPTO BOT"><span>SUOMSIANG BOT</span><i aria-hidden="true">&#8599;</i></a>
   </nav>
   <div class="side-logo"><button type="button" class="logo-btn" id="logoBtn" aria-label="Choose a game"><img src="qubic-logo.png" alt="Qubic logo" onerror="this.closest('.side-logo').style.display='none'"><span class="logo-play">&#9654; Play game</span></button></div>
   <h2>Qubic network, live</h2>
@@ -866,6 +873,7 @@ $('tvMA').onclick=()=>{showMA=!showMA;$('tvMA').setAttribute('aria-pressed',show
 $('priceCard').addEventListener('click',openFS);$('priceCard').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openFS()}});
 $('fsClose').onclick=closeFS;document.addEventListener('keydown',e=>{if(e.key==='Escape')closeFS()});
 Object.assign(D,{"A community-run map of the Qubic ecosystem: exchanges, wallets, mining pools, explorers, tokens, games and developer tools, with live network figures. Not an official Qubic site.": "แผนที่ระบบนิเวศ Qubic ที่ชุมชนดูแล รวมตลาดแลกเปลี่ยน กระเป๋า พูลขุด explorer โทเคน เกม และเครื่องมือนักพัฒนา พร้อมตัวเลขเครือข่ายสด ไม่ใช่เว็บทางการของ Qubic", "A web interface for your Ledger hardware device, to use with Qubic. Needs JavaScript. Check the address before you connect your device.": "หน้าเว็บสำหรับใช้อุปกรณ์ฮาร์ดแวร์ Ledger กับ Qubic ต้องเปิด JavaScript ตรวจสอบที่อยู่เว็บให้ถูกต้องก่อนเชื่อมต่ออุปกรณ์", "Open Qubic Map": "เปิด Qubic Map", "Open Ledger Wallet": "เปิด Ledger Wallet", "Qubic Ledger Wallet": "Qubic Ledger Wallet", "Directory": "ไดเรกทอรี", "Wallet": "กระเป๋า"});
+Object.assign(D,{"QFront: open qfront.org": "QFront: เปิดเว็บ qfront.org"});
 Object.assign(D,{"Click for chart and markets":"กดเพื่อดูกราฟและตลาดซื้อขาย","Open price chart and markets":"เปิดกราฟราคาและตลาดซื้อขาย","QU / USD price chart":"กราฟราคา QU / USD","Markets":"ตลาดซื้อขาย","Click Trade to buy or sell QU on that market. Links open in a new tab.":"กดปุ่มเทรดเพื่อซื้อหรือขาย QU ที่ตลาดนั้น ลิงก์จะเปิดในแท็บใหม่","Market":"ตลาด","Pair":"คู่เทรด","Price":"ราคา","24h volume":"ปริมาณ 24 ชม.","Trade":"เทรด","Loading chart...":"กำลังโหลดกราฟ...","Could not load chart data right now. You can still trade below.":"ตอนนี้โหลดข้อมูลกราฟไม่ได้ แต่ยังกดเทรดจากตลาดด้านล่างได้","Exchange list is not available right now. QubicSwap and SafeTrade are always listed above.":"ตอนนี้ยังดึงรายชื่อตลาดอื่นไม่ได้ QubicSwap และ SafeTrade อยู่ด้านบนเสมอ","Chart data: Gate, MEXC or CoinGecko public APIs. Market list: CoinGecko. Prices are indicative. Check the market before you trade.":"ข้อมูลกราฟ: API สาธารณะของ Gate, MEXC หรือ CoinGecko รายชื่อตลาด: CoinGecko ราคาเป็นค่าโดยประมาณ ตรวจสอบที่ตลาดก่อนเทรดทุกครั้ง","Data: {s}":"ข้อมูล: {s}","Fit":"พอดีจอ","Time frame":"กรอบเวลา","Charts powered by":"กราฟโดย","Double-click the chart to fit. Drag to move, scroll to zoom.":"ดับเบิลคลิกที่กราฟเพื่อจัดให้พอดี ลากเพื่อเลื่อน เลื่อนล้อเมาส์เพื่อซูม","Qubic logo":"โลโก้ Qubic"});
 
 
