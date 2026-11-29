@@ -1,5 +1,5 @@
 /* SUOMSIANG CRYPTO service worker: app shell cache so the app installs and opens fast. Live data is never cached. */
-const V='suomsiang-v1';
+const V='suomsiang-v2';
 const SHELL=['./','index.html','manifest.webmanifest','favicon.ico','brand/suomsiang-icon-192.png','brand/suomsiang-icon-512.png','qubic-logo.png','qubic-badge.png','qubicswap-cover.jpg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>Promise.all(SHELL.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
