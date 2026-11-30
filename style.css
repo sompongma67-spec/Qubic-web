@@ -1,0 +1,72 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--t:0px;--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px)}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#111b21;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Sans Thai",sans-serif;touch-action:none;overscroll-behavior:none;-webkit-user-select:none;user-select:none}
+body.embed{--t:50px}
+#game{position:fixed;inset:0}canvas{display:block;touch-action:none}
+.topbar{position:fixed;z-index:3;top:var(--t);left:0;right:0;padding:calc(12px + var(--st)) calc(16px + var(--sr)) 8px calc(16px + var(--sl));display:flex;justify-content:space-between;align-items:flex-start;background:linear-gradient(#071018dc,transparent);pointer-events:none}
+body.embed .topbar{padding-top:8px;background:none}
+.brand{font-weight:900;font-size:18px;letter-spacing:1px;text-shadow:0 2px 8px #000}
+.brand span,.logo span{color:#f3b642}
+.brand small{display:block;color:#aab9c0;font-size:9px;letter-spacing:3px}
+body.embed .brand{display:none}
+.hud{display:flex;gap:7px;margin-left:auto}
+.hud-item{padding:7px 10px;min-width:78px;border:1px solid #ffffff30;border-radius:8px;background:#07131dcc}
+.hud-item small{display:block;font-size:9px;color:#9cabb3}.hud-item b{font-size:13px}
+.hud-item:last-child b{color:#ffd15a;letter-spacing:2px}
+.mission-card{position:fixed;z-index:3;top:calc(var(--t) + 86px);left:calc(14px + var(--sl));width:280px;padding:12px 14px;border:1px solid #ffffff32;border-left:3px solid #efb23e;border-radius:10px;background:#07131de8;backdrop-filter:blur(9px)}
+.eyebrow{font-size:9px;letter-spacing:2px;color:#f3b642;font-weight:900;cursor:pointer;display:flex;justify-content:space-between}
+.mission-card b#mission-title{display:block;margin-top:6px;font-size:15px}
+.mission-card p{font-size:11px;line-height:1.5;color:#c3cdd2;margin:6px 0 10px}
+.mission-card.min .mbody{display:none}.mission-card.min .chev{transform:rotate(-90deg)}
+.mission-row{display:flex;gap:6px;flex-wrap:wrap}
+.mission-row button,#retry{border:0;border-radius:6px;padding:9px 11px;background:#e7aa3b;color:#16212a;font-size:11px;font-weight:900;cursor:pointer;font-family:inherit}
+.mission-row button+button{background:#33434e;color:#fff}
+.mission-row button:disabled{opacity:.6}
+.location{position:fixed;z-index:2;top:calc(var(--t) + 62px);right:calc(14px + var(--sr));padding:6px 10px;border:1px solid #ffffff2c;border-radius:8px;background:#07131dd9;font-size:10px;letter-spacing:1px}
+#minimap{position:fixed;z-index:2;top:calc(var(--t) + 96px);right:calc(14px + var(--sr));width:150px;height:150px;border-radius:50%;border:2px solid #ffffff55;background:#0b161d;overflow:hidden;box-shadow:0 6px 22px #0009}
+#minimap canvas{width:100%;height:100%}
+.chips{position:fixed;z-index:2;right:calc(14px + var(--sr));bottom:calc(14px + var(--sb));display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.weapon,.vehicle{padding:8px 11px;border:1px solid #ffffff2c;border-radius:8px;background:#07131dd9;font-size:11px}
+.help{position:fixed;left:calc(14px + var(--sl));bottom:calc(14px + var(--sb));padding:9px 12px;border:1px solid #ffffff25;border-radius:8px;background:#07131dd9;font-size:11px;line-height:1.7;color:#c6d0d4;max-width:430px}
+.help b{color:#f3b642}
+.toast{position:fixed;z-index:8;left:50%;top:calc(var(--t) + 24%);transform:translateX(-50%);padding:11px 18px;border-radius:8px;background:#efb23e;color:#15212a;font-size:13px;font-weight:900;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.show{opacity:1}
+.touchui{display:none}
+body.touch .touchui{display:block}
+body.touch .help{display:none}
+#stickzone{position:fixed;z-index:4;left:0;bottom:0;width:48%;height:52%;touch-action:none}
+#stick{position:absolute;width:112px;height:112px;margin:-56px 0 0 -56px;border-radius:50%;border:2px solid #ffffff55;background:#07131d88;left:84px;bottom:auto;top:calc(100% - 110px - var(--sb));opacity:.55;transition:opacity .15s}
+#stick.on{opacity:1}
+#knob{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:#e7aa3bcc;border:2px solid #fff8}
+.actions{position:fixed;z-index:4;right:calc(10px + var(--sr));bottom:calc(10px + var(--sb));display:grid;grid-template-columns:repeat(2,74px);gap:8px}
+.actions button{width:74px;height:46px;border:1px solid #ffffff65;border-radius:12px;background:#07131dcc;color:#fff;font-weight:800;font-size:12px;font-family:inherit;touch-action:none}
+.actions button.big{grid-column:1/3;width:100%;height:58px;background:#b3342acc;font-size:14px}
+.actions button.on,.actions button:active{background:#e7aa3b;color:#111}
+body.touch .chips{right:auto;left:50%;transform:translateX(-50%);bottom:auto;top:calc(var(--t) + 62px);flex-direction:row}
+body.touch #minimap{width:112px;height:112px;top:calc(var(--t) + 90px)}
+#loading{position:fixed;z-index:20;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;background:radial-gradient(circle at center,#2a414b,#071016 72%);color:#c6d3d8;font-size:12px;transition:opacity .6s;text-align:center;padding:20px}
+.logo{font-size:clamp(25px,6vw,48px);font-weight:900;letter-spacing:2px;color:#fff}
+.loadbar{width:210px;height:4px;border-radius:8px;background:#ffffff25;overflow:hidden}
+.loadbar i{display:block;height:100%;width:35%;background:#efb23e;animation:load 1.2s infinite}
+@keyframes load{to{transform:translateX(220px)}}
+footer{position:fixed;right:10px;bottom:2px;color:#ffffff60;font-size:8px;pointer-events:none}
+body.touch footer{display:none}
+@media(max-width:700px),(max-height:520px){
+ .topbar{padding:calc(8px + var(--st)) calc(8px + var(--sr)) 6px calc(8px + var(--sl))}
+ .brand{font-size:13px}.brand small{font-size:7px}
+ .hud{gap:4px}.hud-item{padding:5px 7px;min-width:0}.hud-item small{font-size:8px}.hud-item b{font-size:11px}
+ .mission-card{top:calc(var(--t) + 62px);left:calc(8px + var(--sl));width:210px;padding:9px 10px}
+ .mission-card p{font-size:10px;margin:4px 0 7px}.mission-row button{font-size:10px;padding:7px 8px}
+ .location{display:none}
+ #minimap{width:104px;height:104px;right:calc(8px + var(--sr));top:calc(var(--t) + 62px)}
+ body.touch #minimap{top:calc(var(--t) + 62px)}
+ body.touch .chips{top:auto;left:auto;transform:none;right:calc(8px + var(--sr));bottom:calc(172px + var(--sb));flex-direction:column}
+ .weapon,.vehicle{font-size:10px;padding:6px 9px}
+}
+@media(max-height:430px) and (orientation:landscape){
+ .mission-card{width:190px}
+ .mission-card.min{width:150px}
+ .actions button{height:40px}.actions button.big{height:48px}
+ body.touch .chips{top:calc(var(--t) + 8px);bottom:auto;left:50%;right:auto;transform:translateX(-50%);flex-direction:row}
+ #minimap{width:92px;height:92px}
+}
