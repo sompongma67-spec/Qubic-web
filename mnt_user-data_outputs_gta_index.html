@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#101820">
+<title>SUOMSINGCRYPTO-GTA | GTA Thailand 3D</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="game"></div>
+<div id="loading">
+  <div class="logo">SUOMSINGCRYPTO<span>-GTA</span></div>
+  <b>GTA THAILAND • OPEN WORLD 3D</b>
+  <div class="loadbar"><i></i></div>
+  <small id="loadmsg" data-i="loading">กำลังโหลดกรุงเทพมหานคร...</small>
+  <button id="retry" hidden data-i="retry">ลองใหม่</button>
+</div>
+<header class="topbar">
+  <div class="brand">SUOMSINGCRYPTO<span>-GTA</span><small>GTA THAILAND • OPEN WORLD</small></div>
+  <div class="hud">
+    <div class="hud-item"><small data-i="cash">เงินสด</small><b id="money">฿ 2,500</b></div>
+    <div class="hud-item"><small data-i="missions">ภารกิจ</small><b id="mission-status">0 / 5</b></div>
+    <div class="hud-item"><small data-i="wanted">ระดับค้นหา</small><b id="wanted">☆☆☆☆☆</b></div>
+  </div>
+</header>
+<section class="mission-card" id="mcard">
+  <div class="eyebrow" id="mtoggle">STORY MODE • BANGKOK <span class="chev">▾</span></div>
+  <div class="mbody">
+    <b id="mission-title"></b>
+    <p id="mission-desc"></p>
+    <div class="mission-row"><button id="mission-btn" data-i="start">เริ่มภารกิจ</button><button id="house-btn" data-i="house">ซื้อบ้าน ฿5,000</button></div>
+  </div>
+</section>
+<div class="location" id="location">BANGKOK • SUKHUMVIT</div>
+<div id="minimap"><canvas id="mm" width="150" height="150"></canvas></div>
+<div class="chips"><div class="weapon" id="weapon"></div><div class="vehicle" id="vehicle"></div></div>
+<div class="help"><b data-i="kbTitle">คีย์บอร์ด</b><br><span data-i="kbHelp"></span></div>
+<div class="touchui">
+  <div id="stickzone"><div id="stick"><i id="knob"></i></div></div>
+  <div class="actions">
+    <button data-act="fire" class="big" data-i="fire">ใช้อุปกรณ์</button>
+    <button data-act="enter" data-i="enter">ขึ้น/ลงรถ</button>
+    <button data-act="jump" data-i="jump">กระโดด</button>
+    <button data-act="run" data-i="run">วิ่ง</button>
+    <button data-act="gear" data-i="gear">อุปกรณ์</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<footer data-i="footer"></footer>
+<script type="module" src="./game.js"></script>
+</body>
+</html>
